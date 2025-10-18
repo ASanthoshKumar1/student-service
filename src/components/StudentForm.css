@@ -1,0 +1,125 @@
+/* src/components/StudentForm.css */
+
+.form-container {
+    background-color: transparent; 
+    padding: 0;
+    box-shadow: none;
+}
+
+.form-container h2 {
+    color: var(--color-secondary);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    color: var(--color-primary); 
+}
+
+.form-container h2::before {
+    content: '+'; 
+    font-size: 2rem;
+    margin-right: 10px;
+    font-weight: 900;
+}
+
+/* --- Form Field Styling --- */
+.form-container form {
+    display: flex; 
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-field-group {
+    position: relative;
+    transition: transform var(--transition-speed) ease; 
+}
+.form-field-group:hover {
+    transform: translateX(3px); /* Subtle shift on hover */
+}
+
+/* Style for all input fields and select dropdowns */
+.form-container input[type="text"],
+.form-container input[type="number"],
+.form-container select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    box-sizing: border-box; 
+    font-size: 1rem;
+    color: var(--color-secondary);
+    background-color: var(--color-card-bg); 
+    box-shadow: none; /* Clean look */
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Unique Focus Style (Glow Effect) */
+.form-container input:focus,
+.form-container select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 4px rgba(139, 90, 246, 0.3); /* Violet glow */
+    outline: none;
+}
+
+/* --- Submit Button --- */
+.form-container button[type="submit"] {
+    margin-top: 20px;
+    padding: 15px 0;
+    background-color: var(--color-primary);
+    color: var(--color-card-bg);
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 8px;
+    animation: pulse 2s infinite; 
+}
+
+.form-container button[type="submit"]:hover {
+    background-color: var(--color-success); 
+    transform: scale(1.02);
+    animation: none;
+}
+
+.cancel-btn {
+    background-color: #9CA3AF; 
+    color: white;
+    font-weight: 500;
+    padding: 15px 0;
+    border-radius: 8px;
+    margin-top: -10px; 
+    animation: none !important;
+}
+
+.cancel-btn:hover {
+    background-color: #6B7280;
+    transform: scale(1.02);
+}
+
+/* Keyframes for subtle pulse animation */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.005); }
+    100% { transform: scale(1); }
+}
+
+/* Success/Error Messages */
+.form-message {
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    font-weight: 600;
+    text-align: center;
+    border: 1px solid transparent;
+}
+
+.form-message.success {
+    background-color: #D1FAE5; /* Light green */
+    color: var(--color-success); 
+    border-color: var(--color-success);
+}
+
+.form-message.error {
+    background-color: #FEE2E2; /* Light red */
+    color: var(--color-danger); 
+    border-color: var(--color-danger);
+}

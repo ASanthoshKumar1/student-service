@@ -1,0 +1,129 @@
+/* src/components/StudentList.css */
+
+.student-list-container {
+    padding: 0;
+}
+
+.student-list-container h2 {
+    /* Styles are inherited from .content-container h2 */
+    margin-bottom: 30px; 
+}
+
+/* Card Grid Layout */
+.student-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.student-card {
+    background-color: var(--color-card-bg);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+    transition: transform var(--transition-speed) ease;
+    border-top: 5px solid var(--color-primary); 
+    position: relative;
+    /* Ensure internal flex/grid layout works */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; 
+}
+
+.student-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 20px -5px rgba(0, 0, 0, 0.15);
+}
+
+.student-details h3 {
+    color: var(--color-secondary);
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 1px dashed var(--color-border);
+    padding-bottom: 10px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.info-item strong {
+    font-weight: 600;
+    color: var(--color-primary);
+    min-width: 80px;
+}
+
+/* --- Status Badge --- */
+.status-wrapper {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--color-border);
+}
+
+.status-not-placed, .status-placed {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: inline-block;
+}
+
+.status-placed {
+    background-color: var(--color-success);
+    color: white;
+}
+
+.status-not-placed {
+    background-color: var(--color-warning);
+    color: white;
+}
+
+/* --- Edit and Delete Buttons --- */
+.card-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.card-buttons button {
+    flex: 1;
+    padding: 10px 15px;
+    font-size: 0.9rem;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.edit-btn {
+    background-color: var(--color-warning);
+    color: white;
+}
+
+.edit-btn:hover {
+    background-color: #EAB308;
+    transform: translateY(-1px);
+}
+
+.delete-btn {
+    background-color: var(--color-danger);
+    color: white;
+}
+
+.delete-btn:hover {
+    background-color: #B91C1C;
+    transform: translateY(-1px);
+}
+
+.no-data {
+    text-align: center;
+    padding: 40px;
+    border: 2px dashed var(--color-border);
+    border-radius: 8px;
+    color: #9CA3AF;
+    font-style: italic;
+    margin-top: 30px;
+}
